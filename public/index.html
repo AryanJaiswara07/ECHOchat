@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Chat App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <h1>💬 Chat App</h1>
+            <p class="subtitle">Join the conversation</p>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your name" maxlength="20">
+            </div>
+            
+            <div class="form-group">
+                <label for="room">Select Room</label>
+                <select id="room">
+                    <option value="general">💬 General</option>
+                    <option value="tech">💻 Tech Talk</option>
+                    <option value="random"> Random</option>
+                    <option value="gaming">🎮 Gaming</option>
+                    <option value="music"> Music</option>
+                </select>
+            </div>
+            
+            <button id="joinBtn" class="btn-primary">Join Chat</button>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div class="chat-container hidden" id="chatScreen">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="room-info">
+                <h2 id="currentRoom">General</h2>
+                <span class="user-count">👥 <span id="userCount">0</span> online</span>
+            </div>
+            <button id="leaveBtn" class="btn-secondary">Leave</button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="messages-container" id="messagesContainer">
+            <!-- Messages will appear here -->
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator hidden" id="typingIndicator">
+            <span id="typingText">Someone is typing...</span>
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input-container">
+            <input type="text" id="messageInput" placeholder="Type your message..." maxlength="500" autocomplete="off">
+            <button id="sendBtn" class="btn-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Socket.io Client -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
